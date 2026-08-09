@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>إضافة قراءة | SugarTrack AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="add-reading">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-icon">🩺</span>
+        <span>SugarTrack AI</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" data-i18n="navHome">الرئيسية</a>
+        <a href="dashboard.html" data-i18n="navDashboard">لوحة التحكم</a>
+        <a href="add-reading.html" data-i18n="navAddReading">إضافة قراءة</a>
+        <a href="hba1c.html" data-i18n="navHba1c">HbA1c</a>
+      </nav>
+      <div class="toolbar">
+        <button id="lang-toggle" class="pill-button" type="button">English</button>
+        <button id="theme-toggle" class="pill-button" type="button">
+          <span data-i18n="themeButtonDark">الوضع الداكن</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="page-shell form-page">
+      <section class="glass-card form-card">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow" data-i18n="addReadingEyebrow">إدارة القراءات</p>
+            <h1 id="form-title" data-i18n="addReadingTitle">إضافة قراءة جديدة</h1>
+          </div>
+        </div>
+
+        <form id="reading-form" class="reading-form">
+          <div class="form-row">
+            <label for="glucose-value">
+              <span data-i18n="fieldGlucose">القيمة (mg/dL)</span>
+              <input id="glucose-value" name="glucose" type="number" min="20" max="500" step="0.1" required />
+            </label>
+            <label for="reading-type">
+              <span data-i18n="fieldType">نوع القراءة</span>
+              <select id="reading-type" name="readingType">
+                <option value="Fasting" data-i18n="typeFasting">صائم</option>
+                <option value="Before Meal" data-i18n="typeBeforeMeal">قبل الوجبة</option>
+                <option value="After Meal" data-i18n="typeAfterMeal">بعد الوجبة</option>
+                <option value="Bedtime" data-i18n="typeBedtime">قبل النوم</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label for="reading-date">
+              <span data-i18n="fieldDate">التاريخ</span>
+              <input id="reading-date" name="date" type="date" required />
+            </label>
+            <label for="reading-time">
+              <span data-i18n="fieldTime">الوقت</span>
+              <input id="reading-time" name="time" type="time" required />
+            </label>
+          </div>
+
+          <label for="reading-notes">
+            <span data-i18n="fieldNotes">الملاحظات</span>
+            <textarea id="reading-notes" name="notes" rows="4" placeholder=""></textarea>
+          </label>
+
+          <div class="preview-card">
+            <p class="preview-title" data-i18n="previewTitle">معاينة التصنيف</p>
+            <div class="preview-badge" id="classification-badge">—</div>
+            <p id="classification-message" data-i18n="previewMessage">أدخل قيمة للبدء</p>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn primary" type="submit" id="save-reading-btn" data-i18n="saveButton">حفظ القراءة</button>
+            <button class="btn danger" type="button" id="delete-reading-btn" style="display:none;" data-i18n="deleteButton">حذف القراءة</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p data-i18n="footerText">SugarTrack AI • منصة عربية حديثة لإدارة السكري</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

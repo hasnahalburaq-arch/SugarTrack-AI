@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوحة التحكم | SugarTrack AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="dashboard">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-icon">🩺</span>
+        <span>SugarTrack AI</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" data-i18n="navHome">الرئيسية</a>
+        <a href="dashboard.html" data-i18n="navDashboard">لوحة التحكم</a>
+        <a href="add-reading.html" data-i18n="navAddReading">إضافة قراءة</a>
+        <a href="hba1c.html" data-i18n="navHba1c">HbA1c</a>
+      </nav>
+      <div class="toolbar">
+        <button id="lang-toggle" class="pill-button" type="button">English</button>
+        <button id="theme-toggle" class="pill-button" type="button">
+          <span data-i18n="themeButtonDark">الوضع الداكن</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="page-shell dashboard-page">
+      <section class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="dashboardEyebrow">لوحة تحكم</p>
+          <h1 data-i18n="dashboardTitle">ملخص صحي ذكي</h1>
+        </div>
+        <a class="btn primary" href="add-reading.html" data-i18n="dashboardAddButton">إضافة قراءة</a>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card glass-card">
+          <p data-i18n="statTotalReadings">إجمالي القراءات</p>
+          <strong id="total-readings">0</strong>
+        </article>
+        <article class="stat-card glass-card">
+          <p data-i18n="statLastReading">آخر قراءة</p>
+          <strong id="last-reading">—</strong>
+        </article>
+        <article class="stat-card glass-card">
+          <p data-i18n="statAverageGlucose">متوسط السكر</p>
+          <strong id="average-glucose">0</strong>
+        </article>
+        <article class="stat-card glass-card">
+          <p data-i18n="statEstimatedHba1c">HbA1c المقدر</p>
+          <strong id="estimated-hba1c">0</strong>
+        </article>
+        <article class="stat-card glass-card">
+          <p data-i18n="statLowReadings">قراءات منخفضة</p>
+          <strong id="low-count">0</strong>
+        </article>
+        <article class="stat-card glass-card">
+          <p data-i18n="statNormalReadings">قراءات طبيعية</p>
+          <strong id="normal-count">0</strong>
+        </article>
+        <article class="stat-card glass-card">
+          <p data-i18n="statHighReadings">قراءات مرتفعة</p>
+          <strong id="high-count">0</strong>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="glass-card">
+          <div class="section-heading compact">
+            <h2 data-i18n="insightsTitle">الرؤى الصحية</h2>
+          </div>
+          <div id="insights-list" class="insights-list"></div>
+        </article>
+
+        <article class="glass-card chart-card">
+          <div class="section-heading compact">
+            <h2 data-i18n="trendTitle">الاتجاه</h2>
+          </div>
+          <canvas id="trendChart"></canvas>
+        </article>
+      </section>
+
+      <section class="glass-card progress-section">
+        <div class="section-heading compact">
+          <h2 data-i18n="progressTitle">HbA1c Progress</h2>
+        </div>
+        <div class="progress-metrics">
+          <div class="progress-metric">
+            <p data-i18n="currentHbA1c">Current HbA1c</p>
+            <strong id="quarter-current">0.0%</strong>
+          </div>
+          <div class="progress-metric">
+            <p data-i18n="previousHbA1c">Previous HbA1c</p>
+            <strong id="quarter-previous">0.0%</strong>
+          </div>
+          <div class="progress-metric">
+            <p data-i18n="differenceHbA1c">Difference</p>
+            <strong id="quarter-difference">0.0%</strong>
+          </div>
+          <div class="progress-metric">
+            <p data-i18n="statusHbA1c">Status</p>
+            <strong id="quarter-status">—</strong>
+          </div>
+        </div>
+        <canvas id="quarterChart"></canvas>
+      </section>
+
+      <section class="glass-card history-section">
+ <div class="section-heading compact">
+  <h2 data-i18n="historyTitle">سجل القراءات</h2>
+
+  <button
+    id="export-excel-btn"
+    class="btn secondary"
+    type="button">
+    تصدير Excel
+  </button>
+</div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="historyDate">التاريخ</th>
+                <th data-i18n="historyGlucose">السكر</th>
+                <th data-i18n="historyType">نوع القراءة</th>
+                <th data-i18n="historyClassification">التصنيف</th>
+                <th data-i18n="historyNotes">الملاحظات</th>
+                <th data-i18n="historyActions">الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="history-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <div id="pdf-report-root" class="pdf-report-root" aria-hidden="true"></div>
+    <div id="toast-container" class="toast-container"></div>
+
+    <footer class="footer">
+      <p data-i18n="footerText">SugarTrack AI • منصة عربية حديثة لإدارة السكري</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/vendor/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

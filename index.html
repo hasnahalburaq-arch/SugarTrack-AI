@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SugarTrack AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body data-page="home">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-icon">🩺</span>
+        <span>SugarTrack AI</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" data-i18n="navHome">الرئيسية</a>
+        <a href="dashboard.html" data-i18n="navDashboard">لوحة التحكم</a>
+        <a href="add-reading.html" data-i18n="navAddReading">إضافة قراءة</a>
+        <a href="hba1c.html" data-i18n="navHba1c">HbA1c</a>
+      </nav>
+      <div class="toolbar">
+        <button id="lang-toggle" class="pill-button" type="button">English</button>
+        <button id="theme-toggle" class="pill-button" type="button">
+          <span data-i18n="themeButtonDark">الوضع الداكن</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="hero glass-card">
+        <div class="hero-content">
+          <p class="eyebrow" data-i18n="heroBadge">ذكاء طبي شخصي</p>
+          <h1 data-i18n="homeHeroTitle">تابع مستويات السكر بثقة وذكاء</h1>
+          <p class="hero-text" data-i18n="homeHeroText">
+            SugarTrack AI يساعدك على تسجيل القراءات، تقدير HbA1c، متابعة الاتجاهات، والحصول على
+            رؤى صحية عملية باللغة العربية والإنجليزية.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="dashboard.html" data-i18n="heroCtaDashboard">الانتقال إلى لوحة التحكم</a>
+            <a class="btn secondary" href="add-reading.html" data-i18n="heroCtaAdd">إضافة قراءة جديدة</a>
+          </div>
+        </div>
+        <div class="hero-highlight">
+          <div class="mini-stat">
+            <span data-i18n="heroStatTitle">القراءات اليوم</span>
+            <strong id="home-preview-count">0</strong>
+          </div>
+          <div class="mini-stat">
+            <span data-i18n="heroStatAverage">المتوسط</span>
+            <strong id="home-preview-average">0</strong>
+          </div>
+          <div class="mini-stat">
+            <span data-i18n="heroStatHba1c">HbA1c</span>
+            <strong id="home-preview-hba1c">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="features-section">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="featuresEyebrow">المميزات</p>
+          <h2 data-i18n="featuresTitle">كل ما تحتاجه لإدارة السكر بذكاء</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card glass-card">
+            <h3 data-i18n="featureOneTitle">تسجيل سريع</h3>
+            <p data-i18n="featureOneText">أضف القراءات في ثوانٍ مع نوع القراءة والتوقيت والملاحظات.</p>
+          </article>
+          <article class="feature-card glass-card">
+            <h3 data-i18n="featureTwoTitle">تقدير HbA1c</h3>
+            <p data-i18n="featureTwoText">احصل على تقدير ذكي للـ HbA1c بناءً على متوسط القراءات.</p>
+          </article>
+          <article class="feature-card glass-card">
+            <h3 data-i18n="featureThreeTitle">رؤى صحية</h3>
+            <p data-i18n="featureThreeText">تعرّف على الأنماط والاتجاهات بوضوح من خلال لوحة تحكم ذكية.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p data-i18n="footerText">SugarTrack AI • منصة عربية حديثة لإدارة السكري</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
